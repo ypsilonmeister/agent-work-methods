@@ -8,11 +8,15 @@ description: |
 
 ## Define progress, not just liveness
 
-- Define what progress looks like for the watched thing before relying on a watcher, such as a new output file, a log line advancing, a commit appearing, CPU time rising, or a state timestamp changing.
+- Define what progress looks like for the watched thing before relying on a watcher, such as a new output file, an advancing progress marker, a commit appearing, or a state timestamp changing. Record liveness and CPU time separately when they only show activity.
 
-- Treat a process that is alive but shows no progress signal for a bounded interval as stalled, and report it as stalled rather than as running.
+- Report **progressing** when a trusted signal shows progress for the target job in the observation window. Report **stalled** for a live job expected to make progress when the entire stall interval is covered, the expected progress signal is absent, and an independent signal corroborates the lack of progress. For example, compare daemon logs with a job checkpoint that advances on the work being monitored. A dashboard derived from the daemon log shares the same collection gaps.
 
 - Set the stall interval from the work itself, such as the longest normal gap between test output and a commit, and state the interval in the watcher so a later reader can judge it.
+
+- Before relying on an absent progress marker, verify coverage for the entire interval and the relevant job and process instances. Check time bounds, filters, rotation, truncation and collection lag or gaps. Verify that progress within the interval would emit the marker under the running version, configuration and code path.
+
+- Report progress as **unknown** when observation is incomplete, the marker is conditional or unverified, or corroboration is missing or inconclusive. Name the missing evidence and keep the last verified progress time. If a reliable independent checkpoint shows progress, report that progress and note the observation gap.
 
 - Preserve the last progress evidence when you declare a stall, including the last log time, the accumulated CPU time and whether any deliverable appeared, so recovery can keep uncommitted work instead of discarding it.
 
@@ -40,7 +44,7 @@ description: |
 
 - Report the anomaly with what the watcher saw, what it missed, what changed in the underlying state and what you changed in the watcher, in that order.
 
-- Stay silent on routine passes and speak only on a detected anomaly or a confirmed stall, so the watcher does not train the user to ignore it.
+- Stay silent on routine passes. Report detected anomalies and confirmed stalls. Surface observation gaps that block a verdict as unknown, with the affected interval and source.
 
 ## Finding tools and references
 
