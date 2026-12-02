@@ -4,6 +4,14 @@ AIエージェントに仕事をさせる中で、実際に失敗して学んだ
 
 A collection of working methods for AI agents, each learned from a real failure in day-to-day operation: how to decompose and verify hard tasks, how to build against undocumented APIs, how to detect failures that look like success, and how to verify work delegated to other agents.
 
+## 使い方
+
+1. 下の一覧から作業に合うスキルの `SKILL.md` を開きます。
+2. エージェントがスキルの読み込みに対応していれば、環境の手順に従って対象フォルダを配置します。読み込み機能がなければ、`SKILL.md` を作業の指示として渡します。
+3. 本文の手順を、エージェントが利用できるツールと作業対象の資料で進めます。連携が必要なときは、環境のツール一覧や公式ドキュメントを確認します。
+
+Muse でのツール検索や連携設定は、任意の [Muse 向けガイド](docs/muse.md) を参照してください。
+
 ## 収録スキル
 
 | スキル | 内容 |
@@ -20,6 +28,10 @@ A collection of working methods for AI agents, each learned from a real failure 
 ## 関連
 
 - [memory-method](https://github.com/ypsilonmeister/memory-method) — 永続メモリの書き方・読み方の規約（同シリーズの単体公開）
+
+## 検証
+
+`python3 -m unittest discover -s tests` で、README から全スキルを開けることと、Muse 固有のツール名や絶対パスが各スキル本文に入り込んでいないことを確認できます。
 
 ## License
 
