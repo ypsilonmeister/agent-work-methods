@@ -64,11 +64,10 @@ description: |
 
 - Keep token hashes only on the server, keep the user owned passphrase file unread, and publish only the search server while home control services stay private.
 
-## Available connectors
+## Finding tools and references
 
-- Use `muse.connector_search` to find other connectors and `muse.skill_search` to find related skills.
-
-- If nothing here fits, look on the web for a maintained API or MCP server and set it up with [Custom Connectors and MCPs](/opt/muse/skills/custom-connector-setup/SKILL.md), or build a custom connector.
+- Check the agent's available tools, installed skills, and official documentation for the task.
+- If the task requires an integration and none is available, look for a maintained API or MCP server and follow the host environment's setup instructions. If setup is unavailable, use the inputs and tools you have for the steps they support and report any checks you could not perform.
 
 ## Alternatives for better results
 
